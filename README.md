@@ -6,7 +6,7 @@
 
 **Veja a bateria do seu controle de PS5 direto na bandeja do Windows — e receba um aviso quando ele carregar ou estiver acabando.**
 
-[![Release](https://img.shields.io/github/v/release/Shadowtampa/dualsense-battery-tray?label=download)](https://github.com/Shadowtampa/dualsense-battery-tray/releases/latest)
+[![Release](https://img.shields.io/github/v/release/Shadowtampa/lugom-dualsense-systray?label=download)](https://github.com/Shadowtampa/lugom-dualsense-systray/releases/latest)
 ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white)
 ![Tamanho](https://img.shields.io/badge/tamanho-~35%20KB-brightgreen)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
@@ -35,7 +35,7 @@ O Windows não mostra em lugar nenhum quanto de bateria o DualSense tem. Você s
 
 ## 📥 Instalação
 
-1. Baixe o **`DualSenseBattery.exe`** na [página de releases](https://github.com/Shadowtampa/dualsense-battery-tray/releases/latest).
+1. Baixe o **`DualSenseBattery.exe`** na [página de releases](https://github.com/Shadowtampa/lugom-dualsense-systray/releases/latest).
 2. Coloque o arquivo numa pasta definitiva, por exemplo:
    ```
    %LOCALAPPDATA%\Programs\DualSenseBattery\
@@ -100,8 +100,8 @@ O protocolo é documentado publicamente, por exemplo no driver [`hid-playstation
 Não precisa instalar nada: o compilador C# do .NET Framework 4 já vem em todo Windows 10 e 11.
 
 ```bat
-git clone https://github.com/Shadowtampa/dualsense-battery-tray.git
-cd dualsense-battery-tray
+git clone https://github.com/Shadowtampa/lugom-dualsense-systray.git
+cd lugom-dualsense-systray
 build.cmd
 ```
 
