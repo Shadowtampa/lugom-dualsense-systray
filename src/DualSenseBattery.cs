@@ -1,4 +1,4 @@
-﻿// DualSense Battery - ícone na bandeja do Windows com nível de bateria e alertas.
+﻿// Lugom Dualsense Systray - ícone na bandeja do Windows com nível de bateria e alertas.
 // Compilar (sem dependências): build.cmd
 using System;
 using System.Collections.Generic;
@@ -12,7 +12,8 @@ using System.Windows.Forms;
 using Microsoft.Win32;
 using Microsoft.Win32.SafeHandles;
 
-[assembly: System.Reflection.AssemblyTitle("DualSense Battery")]
+[assembly: System.Reflection.AssemblyTitle("Lugom Dualsense Systray")]
+[assembly: System.Reflection.AssemblyProduct("Lugom Dualsense Systray")]
 [assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
 
 namespace DualSenseBattery

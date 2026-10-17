@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/logo.png" width="112" alt="DualSense Battery">
+<img src="docs/logo.png" width="112" alt="Lugom Dualsense Systray">
 
-# DualSense Battery
+# Lugom Dualsense Systray
 
 **Veja a bateria do seu controle de PS5 direto na bandeja do Windows — e receba um aviso quando ele carregar ou estiver acabando.**
 
@@ -19,7 +19,7 @@
 
 ---
 
-O Windows não mostra em lugar nenhum quanto de bateria o DualSense tem. Você só descobre quando a luz começa a piscar no meio da partida. O **DualSense Battery** resolve isso com um ícone pequeno ao lado do relógio, que mostra a carga em tempo real e te avisa nos momentos que importam.
+O Windows não mostra em lugar nenhum quanto de bateria o DualSense tem. Você só descobre quando a luz começa a piscar no meio da partida. O **Lugom Dualsense Systray** resolve isso com um ícone pequeno ao lado do relógio, que mostra a carga em tempo real e te avisa nos momentos que importam.
 
 ## ✨ Recursos
 
