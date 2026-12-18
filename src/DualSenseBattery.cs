@@ -252,7 +252,7 @@ namespace DualSenseBattery
 
         public HashSet<int> ChargeAlerts = new HashSet<int> { 100 };
         public HashSet<int> LowAlerts = new HashSet<int> { 20 };
-        public bool ShowNumber = true;
+        public bool ShowNumber = false;
         public int IntervalSeconds = 30;
 
         static string FilePath
@@ -540,9 +540,7 @@ namespace DualSenseBattery
                 g.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
                 g.Clear(Color.Transparent);
 
-                if (s == null) DrawDisconnected(g, size);
-                else if (settings.ShowNumber) DrawNumber(g, size, s);
-                else DrawBattery(g, size, s);
+                DrawRing(g, size, s, settings.ShowNumber);
 
                 IntPtr h = bmp.GetHicon();
                 Icon old = tray.Icon;
@@ -562,78 +560,26 @@ namespace DualSenseBattery
             return Color.FromArgb(60, 190, 90);
         }
 
-        static void DrawBattery(Graphics g, int size, ControllerStatus s)
+        // Anel em volta do controle, preenchido no sentido horário a partir do topo (s == null: desconectado).
+        // Com "Mostrar número no ícone", a porcentagem fica no lugar do controle.
+        static void DrawRing(Graphics g, int size, ControllerStatus s, bool number)
         {
-            float u = size / 32f;
-            var body = new RectangleF(1 * u, 8 * u, 26 * u, 16 * u);
-            using (var pen = new Pen(Color.White, 2.5f * u))
-            using (var fill = new SolidBrush(LevelColor(s)))
-            using (var white = new SolidBrush(Color.White))
-            {
-                float w = (body.Width - 5 * u) * Math.Max(s.Percent, 5) / 100f;
-                g.FillRectangle(fill, body.X + 2.5f * u, body.Y + 2.5f * u, w, body.Height - 5 * u);
-                g.DrawRectangle(pen, body.X, body.Y, body.Width, body.Height);
-                g.FillRectangle(white, 27.5f * u, 12.5f * u, 3.5f * u, 7 * u);
-                if (s.State == ChargeState.Charging) DrawBolt(g, u, 14 * u, 16 * u);
-            }
-        }
+            float u = size / 32f, w = 2.8f * u; // anel fino e controle grande: a bandeja só tem ~20 px
+            var r = new RectangleF(w / 2, w / 2, size - w, size - w);
+            using (var track = new Pen(Color.FromArgb(90, 90, 90), w))
+                g.DrawEllipse(track, r);
+            if (s != null)
+                using (var pen = new Pen(LevelColor(s), w))
+                    g.DrawArc(pen, r, -90, 3.6f * Math.Max(Math.Min(s.Percent, 100), 3));
 
-        static void DrawNumber(Graphics g, int size, ControllerStatus s)
-        {
-            float u = size / 32f;
-            Color c = LevelColor(s);
-            using (var bg = new SolidBrush(c))
-            using (var path = RoundedRect(new RectangleF(0, 0, size, size), 6 * u))
-                g.FillPath(bg, path);
-
-            string text = s.Percent >= 100 ? "100" : s.Percent.ToString();
-            float fontSize = (text.Length >= 3 ? 13f : 19f) * u;
-            using (var font = new Font("Segoe UI", fontSize, FontStyle.Bold, GraphicsUnit.Pixel))
+            bool showNumber = s != null && number;
+            string text = showNumber ? (s.Percent >= 100 ? "100" : s.Percent.ToString()) : ""; // gamepad
+            using (var font = showNumber
+                       ? new Font("Segoe UI", (text.Length >= 3 ? 10f : 13f) * u, FontStyle.Bold, GraphicsUnit.Pixel)
+                       : new Font("Segoe Fluent Icons", 23f * u, GraphicsUnit.Pixel))
             using (var fmt = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
-            using (var brush = new SolidBrush(c.GetBrightness() > 0.6f && c.G > 170 ? Color.Black : Color.White))
-                g.DrawString(text, font, brush, new RectangleF(0, 1 * u, size, size), fmt);
-
-            if (s.State == ChargeState.Charging)
-                using (var y = new SolidBrush(Color.FromArgb(255, 220, 0)))
-                    g.FillRectangle(y, 0, size - 4 * u, size, 4 * u);
-        }
-
-        static void DrawDisconnected(Graphics g, int size)
-        {
-            float u = size / 32f;
-            using (var pen = new Pen(Color.FromArgb(150, 150, 150), 2.5f * u))
-            {
-                g.DrawRectangle(pen, 1 * u, 8 * u, 26 * u, 16 * u);
-                g.DrawLine(pen, 9 * u, 16 * u, 19 * u, 16 * u);
-            }
-            using (var b = new SolidBrush(Color.FromArgb(150, 150, 150)))
-                g.FillRectangle(b, 27.5f * u, 12.5f * u, 3.5f * u, 7 * u);
-        }
-
-        static void DrawBolt(Graphics g, float u, float cx, float cy)
-        {
-            PointF[] pts = {
-                new PointF(cx + 2 * u, cy - 9 * u), new PointF(cx - 5 * u, cy + 1 * u), new PointF(cx, cy + 1 * u),
-                new PointF(cx - 2 * u, cy + 9 * u), new PointF(cx + 5 * u, cy - 1 * u), new PointF(cx, cy - 1 * u)
-            };
-            using (var b = new SolidBrush(Color.FromArgb(255, 220, 0)))
-            using (var p = new Pen(Color.Black, 1.2f * u))
-            {
-                g.FillPolygon(b, pts);
-                g.DrawPolygon(p, pts);
-            }
-        }
-
-        static GraphicsPath RoundedRect(RectangleF r, float radius)
-        {
-            var p = new GraphicsPath();
-            float d = radius * 2;
-            p.AddArc(r.X, r.Y, d, d, 180, 90);
-            p.AddArc(r.Right - d, r.Y, d, d, 270, 90);
-            p.AddArc(r.Right - d, r.Bottom - d, d, d, 0, 90);
-            p.AddArc(r.X, r.Bottom - d, d, d, 90, 90);
-            p.CloseFigure();
-            return p;
+            using (var brush = new SolidBrush(s == null ? Color.FromArgb(140, 140, 140) : Color.White))
+                g.DrawString(text, font, brush, new RectangleF(0, 0.5f * u, size, size), fmt);
         }
 
         // ------------------------------------------------------------ Inicialização com o Windows

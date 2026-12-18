@@ -14,9 +14,7 @@ $tApp = $asm.GetType('DualSenseBattery.TrayApp')
 $tStatus = $asm.GetType('DualSenseBattery.ControllerStatus')
 $tState = $asm.GetType('DualSenseBattery.ChargeState')
 $flags = [Reflection.BindingFlags]'NonPublic,Static'
-$mNumber = $tApp.GetMethod('DrawNumber', $flags)
-$mBattery = $tApp.GetMethod('DrawBattery', $flags)
-$mDisc = $tApp.GetMethod('DrawDisconnected', $flags)
+$mRing = $tApp.GetMethod('DrawRing', $flags)
 
 function New-Status($pct, $state) {
     $s = [Activator]::CreateInstance($tStatus)
@@ -50,8 +48,8 @@ $fRow = New-Object Drawing.Font 'Segoe UI Semibold', 15, ([Drawing.FontStyle]::R
 $gray = New-Object Drawing.SolidBrush ([Drawing.Color]::FromArgb(170, 170, 170))
 $white = New-Object Drawing.SolidBrush ([Drawing.Color]::FromArgb(235, 235, 235))
 $center = New-Object Drawing.StringFormat; $center.Alignment = 'Center'
-$g.DrawString(('Modo n' + [char]0xFA + 'mero (padr' + [char]0xE3 + 'o)'), $fRow, $white, 20, 18)
-$g.DrawString('Modo bateria', $fRow, $white, 20, $padTop + $rowH - 8)
+$g.DrawString(('Modo controle (padr' + [char]0xE3 + 'o)'), $fRow, $white, 20, 18)
+$g.DrawString(('Modo n' + [char]0xFA + 'mero'), $fRow, $white, 20, $padTop + $rowH - 8)
 
 for ($row = 0; $row -lt 2; $row++) {
     for ($i = 0; $i -lt $cases.Count; $i++) {
@@ -60,11 +58,8 @@ for ($row = 0; $row -lt 2; $row++) {
         $y = $padTop + $row * $rowH + 10 + ($row * 18)
         $ib = New-Object Drawing.Bitmap $icon, $icon
         $ig = New-Graphics $ib
-        if ($c.P -lt 0) { $mDisc.Invoke($null, @($ig, $icon)) | Out-Null }
-        else {
-            $m = if ($row -eq 0) { $mNumber } else { $mBattery }
-            $m.Invoke($null, @($ig, $icon, (New-Status $c.P $c.S))) | Out-Null
-        }
+        $status = if ($c.P -lt 0) { $null } else { New-Status $c.P $c.S }
+        $mRing.Invoke($null, @($ig, $icon, $status, ($row -eq 1))) | Out-Null
         $ig.Dispose()
         $g.DrawImage($ib, [int]$x, [int]$y, $icon, $icon)
         $ib.Dispose()
@@ -88,8 +83,8 @@ function Render-AppIcon($size) {
     $bg = New-Object Drawing.Drawing2D.LinearGradientBrush ((New-Object Drawing.Point 0, 0), (New-Object Drawing.Point 0, $size), [Drawing.Color]::FromArgb(40, 120, 230), [Drawing.Color]::FromArgb(20, 70, 170))
     $gg.FillPath($bg, $path)
     $inner = [int]($size * 0.78)
-    $gg.TranslateTransform(($size - $inner) / 2 + $size * 0.02, ($size - $inner) / 2)
-    $mBattery.Invoke($null, @($gg, $inner, (New-Status 70 'Discharging'))) | Out-Null
+    $gg.TranslateTransform(($size - $inner) / 2, ($size - $inner) / 2)
+    $mRing.Invoke($null, @($gg, $inner, (New-Status 70 'Discharging'), $false)) | Out-Null
     $gg.Dispose()
     $ms = New-Object IO.MemoryStream
     $b.Save($ms, [Drawing.Imaging.ImageFormat]::Png); $b.Dispose()

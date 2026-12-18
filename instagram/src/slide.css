@@ -1,0 +1,86 @@
+/* Minimalist square carousel slide (1080x1080). Change the variables for a brand. */
+:root {
+  --bg: #0E1420;      /* background */
+  --text: #F4F7FB;    /* main text */
+  --muted: #8B96A7;   /* secondary text, numbers that should recede */
+  --line: #232C3B;    /* hairlines */
+  --accent: #2F8DFF;  /* the only accent colour */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 1080px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.slide {
+  position: relative;
+  width: 1080px;
+  height: 1080px;
+  padding: 80px 88px 64px;
+  display: flex;
+  flex-direction: column;
+}
+
+.kicker {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 28px;
+}
+
+h1 {
+  font-size: 66px;
+  line-height: 1.04;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  max-width: 880px;
+}
+
+/* Wrap the less important words of a headline: <span class="soft">ao</span> */
+h1 .soft { color: var(--muted); font-weight: 500; }
+
+.sub {
+  margin-top: 24px;
+  font-size: 28px;
+  line-height: 1.4;
+  color: var(--muted);
+  max-width: 800px;
+}
+
+/* Takes the remaining height and centres its content. */
+.stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* App/window screenshot: crop the source to the window itself (no shadow or margin). */
+.shot {
+  width: 820px;
+  border-radius: 16px;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6), 0 0 0 1px #2A3444;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 21px;
+  color: var(--muted);
+}
+
+.footer b { color: var(--text); font-weight: 600; }
+
+.mono { font-family: Consolas, "Cascadia Mono", "SF Mono", monospace; }

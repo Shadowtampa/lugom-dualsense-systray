@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><link rel="stylesheet" href="slide.css">
+<style>
+  .list { width: 100%; list-style: none; }
+  .list li { display: flex; justify-content: space-between; align-items: baseline;
+    padding: 26px 0; border-top: 1px solid var(--line); font-size: 38px; font-weight: 600; letter-spacing: -0.01em; }
+  .list li:last-child { border-bottom: 1px solid var(--line); }
+  .list li span { font-size: 24px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+  .credit { margin-top: 36px; font-size: 28px; color: var(--muted); }
+  .credit b { color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="kicker">COMO FOI FEITO</div>
+  <h1>Lendo o próprio controle. <span class="soft">Sem atalhos.</span></h1>
+  <div class="stage" style="flex-direction: column; align-items: stretch;">
+    <ul class="list">
+      <li>Leitura HID direta <span>USB e Bluetooth</span></li>
+      <li>C# + APIs do Windows <span>nada pra instalar</span></li>
+      <li>Alertas configuráveis <span>de 10% a 100%</span></li>
+      <li>Código aberto <span>MIT, no GitHub</span></li>
+    </ul>
+    <p class="credit">Feito com <b>Claude Code</b></p>
+  </div>
+  <div class="footer"><span><b>Lugom Dualsense Systray</b> · bateria do PS5 no Windows</span><span>5 / 5</span></div>
+</div>
+</body>
+</html>

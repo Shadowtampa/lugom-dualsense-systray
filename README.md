@@ -23,7 +23,7 @@ O Windows não mostra em lugar nenhum quanto de bateria o DualSense tem. Você s
 
 ## ✨ Recursos
 
-- 🔋 **Bateria sempre à vista**: o ícone mostra a porcentagem e muda de cor conforme o nível (verde, amarelo, vermelho e azul carregando)
+- 🔋 **Bateria sempre à vista**: um anel em volta do controle mostra o nível e muda de cor (verde, amarelo, vermelho e azul carregando). Se preferir, o anel mostra a porcentagem no lugar do controle
 - 🔔 **Alertas configuráveis**
   - ao carregar até **50, 60, 70, 80, 90 ou 100%**
   - quando cair para **50, 40, 30, 20 ou 10%**
